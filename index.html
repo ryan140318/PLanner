@@ -5,19 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>To-Do</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #14151f;
-  --panel: #1a1c28;
-  --panel-2: #20222f;
-  --border: #2a2d3d;
-  --text: #c8cde3;
-  --text-dim: #565f89;
-  --text-bright: #eef0fb;
-  --accent: #ff9e64;
-  --green: #9ece6a;
+  --bg: #11121b;
+  --panel: #191b28;
+  --panel-2: #20233a;
+  --border: #2c3050;
+  --text: #c9cde6;
+  --text-dim: #6b7299;
+  --text-bright: #f2f3fc;
+  --accent: #ffb454;
+  --accent-soft: rgba(255,180,84,0.14);
+  --green: #8fd694;
+  --high: #ff6b81;
+  --mid: #ffb454;
+  --low: #6ec1ff;
+  --display: 'Bricolage Grotesque', 'Noto Sans KR', sans-serif;
+  --body: 'Inter', 'Noto Sans KR', sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -25,138 +32,212 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
   color: var(--text);
   background: var(--bg);
   display: flex;
   justify-content: center;
-  padding: 40px 16px;
+  padding: 36px 16px 60px;
 }
 
 .window {
   width: 100%;
-  max-width: 640px;
+  max-width: 680px;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  box-shadow: 0 30px 60px -24px rgba(0,0,0,0.7);
 }
 
-.header {
-  padding: 22px 24px 18px 24px;
-  border-bottom: 1px solid var(--border);
-}
-.header h1 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--text-bright);
-}
-.header .sub {
-  margin-top: 3px;
-  font-size: 12.5px;
-  color: var(--text-dim);
-  font-family: 'JetBrains Mono', monospace;
-}
-
-/* add row */
-.add-row {
+/* ---------- hero ---------- */
+.hero {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 16px 24px;
+  gap: 20px;
+  padding: 26px 26px 22px;
   border-bottom: 1px solid var(--border);
-  background: var(--panel-2);
 }
-#dateInput {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px;
-  padding: 10px 10px;
-  outline: none;
-  color-scheme: dark;
+.ring {
+  position: relative;
+  width: 92px;
+  height: 92px;
   flex-shrink: 0;
 }
-#taskInput {
-  flex: 1;
-  min-width: 0;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text-bright);
-  font-size: 14px;
-  padding: 10px 12px;
-  outline: none;
-}
-#taskInput::placeholder { color: var(--text-dim); }
-#taskInput:focus, #dateInput:focus { border-color: var(--accent); }
-
-.add-btn {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  background: var(--accent);
-  color: #1a1c28;
-  border: none;
-  font-size: 20px;
-  font-weight: 700;
-  border-radius: 8px;
-  cursor: pointer;
+.ring svg { transform: rotate(-90deg); display: block; }
+.ring .track { stroke: var(--panel-2); }
+.ring .bar { stroke: var(--accent); transition: stroke-dashoffset 0.5s ease; }
+.ring .lv {
+  position: absolute;
+  inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   line-height: 1;
-  transition: transform 0.15s, opacity 0.15s;
 }
-.add-btn:hover { transform: scale(1.06); opacity: 0.92; }
-.add-btn:active { transform: scale(0.96); }
-
-/* list */
-.list-body {
-  padding: 8px 0 14px 0;
-  max-height: 540px;
-  overflow-y: auto;
+.ring .lv b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 34px;
+  color: var(--text-bright);
 }
+.ring .lv span { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
 
-.day-group { padding: 6px 0; }
+.hero-main { flex: 1; min-width: 0; }
+.hero-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--text-bright);
+  margin: 0;
+}
+.hero-xp { margin-top: 3px; font-size: 13px; color: var(--text-dim); }
+.hero-xp b { color: var(--accent); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text);
+}
+.chip b { color: var(--text-bright); font-weight: 600; }
+.chip.fire { border-color: rgba(255,180,84,0.45); background: var(--accent-soft); }
+
+/* ---------- heatmap ---------- */
+.heat {
+  padding: 16px 26px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.heat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.heat-head b { color: var(--text-bright); font-weight: 600; }
+.heat-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+}
+.cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: #23263c;
+}
+.cell.future { background: transparent; border: 1px dashed #2a2e48; }
+.cell.today { outline: 1.5px solid var(--text-bright); outline-offset: 1px; }
+.cell.l1 { background: #5b4a2e; }
+.cell.l2 { background: #94702f; }
+.cell.l3 { background: #d49a3d; }
+.cell.l4 { background: var(--accent); }
+
+/* ---------- overdue banner ---------- */
+.overdue-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 26px;
+  background: rgba(255,107,129,0.1);
+  border-bottom: 1px solid rgba(255,107,129,0.3);
+  font-size: 13px;
+  color: #ffb3bf;
+}
+.overdue-bar.show { display: flex; }
+.overdue-bar button {
+  border: 1px solid rgba(255,107,129,0.5);
+  background: transparent;
+  color: #ffb3bf;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.overdue-bar button:hover { background: rgba(255,107,129,0.15); }
+
+/* ---------- add row ---------- */
+.add-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 26px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+}
+.add-row input, .add-row select, .edit-row input, .edit-row select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 10px 11px;
+  outline: none;
+  color-scheme: dark;
+}
+#taskInput { flex: 1; min-width: 160px; color: var(--text-bright); font-size: 14.5px; }
+#taskInput::placeholder { color: var(--text-dim); }
+.add-row input:focus, .add-row select:focus,
+.edit-row input:focus, .edit-row select:focus { border-color: var(--accent); }
+
+.add-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  color: #1a1c28;
+  border: none;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.15s;
+}
+.add-btn:hover { transform: scale(1.06); }
+.add-btn:active { transform: scale(0.95); }
+
+/* ---------- list ---------- */
+.list-body { padding: 8px 0 14px; max-height: 560px; overflow-y: auto; }
+
 .day-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding: 10px 24px 6px 24px;
+  padding: 16px 26px 6px;
 }
-.day-title {
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
+.day-title { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--text); }
 .day-title.today { color: var(--accent); }
-.day-progress {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  color: var(--text-dim);
-}
+.day-title.late { color: var(--high); }
+.day-progress { font-size: 12px; color: var(--text-dim); }
 
 .task-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 24px;
+  gap: 13px;
+  padding: 10px 26px;
   transition: background 0.12s;
 }
 .task-row:hover { background: rgba(255,255,255,0.03); }
 
 .checkbox {
   flex-shrink: 0;
-  width: 19px;
-  height: 19px;
-  border-radius: 6px;
+  width: 21px;
+  height: 21px;
+  border-radius: 7px;
   border: 1.5px solid var(--text-dim);
   cursor: pointer;
   display: flex;
@@ -166,45 +247,33 @@ body {
   color: transparent;
   transition: 0.15s;
 }
-.checkbox.checked {
-  background: var(--green);
-  border-color: var(--green);
-  color: #14151f;
-}
+.checkbox:hover { border-color: var(--green); }
+.checkbox.checked { background: var(--green); border-color: var(--green); color: #11121b; }
 
-.task-text {
-  flex: 1;
-  min-width: 0;
-  font-size: 14.5px;
-  color: var(--text-bright);
-  overflow-wrap: anywhere;
-  cursor: text;
-}
-.task-text.done {
-  color: var(--text-dim);
-  text-decoration: line-through;
-}
-.task-edit-input {
-  flex: 1;
-  min-width: 0;
-  background: var(--panel-2);
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  color: var(--text-bright);
-  font-size: 14.5px;
-  padding: 5px 8px;
-  outline: none;
+.task-main { flex: 1; min-width: 0; }
+.task-text { font-size: 14.5px; color: var(--text-bright); overflow-wrap: anywhere; cursor: text; }
+.task-text.done { color: var(--text-dim); text-decoration: line-through; }
+.task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font-size: 11.5px; color: var(--text-dim); }
+
+.pill {
+  border: 1px solid currentColor;
+  background: transparent;
   font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  cursor: pointer;
 }
+.pill.high { color: var(--high); }
+.pill.mid { color: var(--mid); }
+.pill.low { color: var(--low); }
+.pill:disabled { opacity: 0.45; cursor: default; }
+.late-tag { color: var(--high); font-weight: 600; }
 
-.task-actions {
-  display: flex;
-  gap: 2px;
-  opacity: 0;
-  transition: opacity 0.15s;
-  flex-shrink: 0;
-}
-.task-row:hover .task-actions { opacity: 1; }
+.task-actions { display: flex; gap: 2px; opacity: 0; transition: opacity 0.15s; flex-shrink: 0; }
+.task-row:hover .task-actions, .task-row:focus-within .task-actions { opacity: 1; }
+@media (hover: none) { .task-actions { opacity: 1; } }
 
 .icon-btn {
   border: none;
@@ -212,52 +281,123 @@ body {
   color: var(--text-dim);
   cursor: pointer;
   font-size: 14px;
-  padding: 5px 7px;
-  border-radius: 6px;
+  padding: 6px 8px;
+  border-radius: 7px;
   line-height: 1;
 }
 .icon-btn:hover { color: var(--text-bright); background: var(--border); }
-.icon-btn.del:hover { color: #f7768e; }
+.icon-btn.del:hover { color: var(--high); }
 
-.empty-state {
-  padding: 60px 20px;
-  text-align: center;
-  color: var(--text-dim);
-  font-size: 13.5px;
+/* edit mode */
+.edit-row { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; min-width: 0; align-items: center; }
+.edit-row .e-text { flex: 1; min-width: 150px; color: var(--text-bright); border-color: var(--accent); }
+.edit-row input, .edit-row select { padding: 7px 9px; font-size: 13px; }
+.edit-save, .edit-cancel {
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
 }
+.edit-save { background: var(--accent); color: #1a1c28; }
+.edit-cancel { background: var(--border); color: var(--text); }
+
+.empty-state { padding: 60px 20px; text-align: center; color: var(--text-dim); font-size: 13.5px; }
 .empty-state .big { font-size: 30px; margin-bottom: 10px; }
 
 .footer {
-  padding: 12px 24px;
+  padding: 12px 26px;
   border-top: 1px solid var(--border);
   background: var(--panel-2);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-dim);
   text-align: center;
 }
 .footer b { color: var(--accent); }
 
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text-bright);
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  z-index: 10;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.level { border-color: var(--accent); color: var(--accent); }
+
 .list-body::-webkit-scrollbar { width: 8px; }
 .list-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-.list-body::-webkit-scrollbar-track { background: transparent; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .hero { padding: 20px 18px; gap: 14px; }
+  .ring { width: 78px; height: 78px; }
+  .heat, .add-row, .day-header, .task-row, .overdue-bar { padding-left: 18px; padding-right: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
 </style>
 </head>
 
 <body>
 
 <div class="window">
-  <div class="header">
-    <h1>To-Do</h1>
-    <div class="sub">Keep it simple.</div>
+  <div class="hero">
+    <div class="ring">
+      <svg width="100%" height="100%" viewBox="0 0 92 92">
+        <circle class="track" cx="46" cy="46" r="40" fill="none" stroke-width="8"></circle>
+        <circle class="bar" id="ringBar" cx="46" cy="46" r="40" fill="none" stroke-width="8" stroke-linecap="round"
+                stroke-dasharray="251.33" stroke-dashoffset="251.33"></circle>
+      </svg>
+      <div class="lv"><b id="lvNum">1</b><span>level</span></div>
+    </div>
+    <div class="hero-main">
+      <h1 class="hero-title">To-Do</h1>
+      <div class="hero-xp" id="xpText"></div>
+      <div class="chips">
+        <div class="chip fire" id="chipStreak"></div>
+        <div class="chip" id="chipBest"></div>
+        <div class="chip" id="chipToday"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="heat">
+    <div class="heat-head">
+      <span>Completed tasks, last 15 weeks</span>
+      <span id="heatSummary"></span>
+    </div>
+    <div class="heat-grid" id="heatGrid"></div>
+  </div>
+
+  <div class="overdue-bar" id="overdueBar">
+    <span id="overdueText"></span>
+    <button onclick="moveOverdueToToday()">Move to today</button>
   </div>
 
   <div class="add-row">
-    <input type="date" id="dateInput">
+    <input type="date" id="dateInput" aria-label="Due date">
     <input type="text" id="taskInput" placeholder="What do you need to do?" maxlength="140">
-    <button class="add-btn" onclick="addTask()">+</button>
+    <select id="priInput" aria-label="Priority">
+      <option value="high">High</option>
+      <option value="mid" selected>Mid</option>
+      <option value="low">Low</option>
+    </select>
+    <button class="add-btn" onclick="addTask()" aria-label="Add task">+</button>
   </div>
 
   <div class="list-body" id="result"></div>
@@ -265,60 +405,140 @@ body {
   <div class="footer" id="statusbar"></div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
+/* ===== settings ===== */
+// "visit"    = opening the page counts as a streak day
+// "complete" = you must finish at least 1 task that day
+const STREAK_MODE = "visit";
+
+const XP_BASE = { high: 30, mid: 20, low: 10 };
+const PRI_ORDER = ["high", "mid", "low"];
+const PRI_LABEL = { high: "High", mid: "Mid", low: "Low" };
+const HEAT_WEEKS = 15;
+
+/* ===== state ===== */
 let tasks = [];
+let meta = { xp: 0, visits: [] };
 let editingId = null;
 
-function saveTasks() {
-  localStorage.setItem("tasks_v2", JSON.stringify(tasks));
+/* ===== date helpers (local time, not UTC) ===== */
+function dstr(d) {
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
 }
+function todayStr() { return dstr(new Date()); }
+function parseD(s) { return new Date(s + "T00:00:00"); }
+function addDays(s, n) { const d = parseD(s); d.setDate(d.getDate() + n); return dstr(d); }
+function diffDays(a, b) { return Math.round((parseD(a) - parseD(b)) / 86400000); }
+function fmtShort(s) { return parseD(s).toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
 
-function loadTasks() {
-  const saved = localStorage.getItem("tasks_v2");
-  if (saved) {
-    tasks = JSON.parse(saved);
-    return;
+/* ===== storage ===== */
+function saveTasks() { localStorage.setItem("tasks_v2", JSON.stringify(tasks)); }
+function saveMeta() { localStorage.setItem("planner_meta_v1", JSON.stringify(meta)); }
+
+function normalize(t, i) {
+  const id = t.id || Date.now() + i;
+  let created = t.createdAt;
+  if (!created) {
+    created = id > 1e12 ? dstr(new Date(id)) : (t.date || todayStr());
   }
-  const old = localStorage.getItem("tasks");
-  if (old) {
-    try {
-      const parsed = JSON.parse(old);
-      tasks = parsed.map((t, i) => ({
-        id: Date.now() + i,
-        date: t.date,
-        text: t.text,
-        done: !!t.done
-      }));
-      saveTasks();
-    } catch (e) { tasks = []; }
+  return {
+    id,
+    date: t.date || todayStr(),
+    text: t.text,
+    done: !!t.done,
+    createdAt: created,
+    priority: PRI_ORDER.includes(t.priority) ? t.priority : "mid",
+    completedAt: t.done ? (t.completedAt || t.date || null) : null,
+    xpGiven: t.xpGiven || 0
+  };
+}
+
+function loadAll() {
+  let raw = localStorage.getItem("tasks_v2") || localStorage.getItem("tasks");
+  if (raw) {
+    try { tasks = JSON.parse(raw).map(normalize); } catch (e) { tasks = []; }
   }
+  try {
+    const m = JSON.parse(localStorage.getItem("planner_meta_v1"));
+    if (m && typeof m.xp === "number") meta = { xp: m.xp, visits: m.visits || [] };
+  } catch (e) {}
+  const today = todayStr();
+  if (!meta.visits.includes(today)) {
+    meta.visits.push(today);
+    meta.visits.sort();
+    meta.visits = meta.visits.slice(-400);
+  }
+  saveTasks();
+  saveMeta();
 }
 
-function todayStr() {
-  return new Date().toISOString().split("T")[0];
+/* ===== level / streak ===== */
+function need(level) { return 100 + (level - 1) * 50; }   // XP needed to go level -> level+1
+
+function levelInfo(xp) {
+  let level = 1, rem = Math.max(0, xp);
+  while (rem >= need(level)) { rem -= need(level); level++; }
+  return { level, into: rem, need: need(level) };
 }
 
+function activeDates() {
+  const s = new Set();
+  tasks.forEach(t => { if (t.done && t.completedAt) s.add(t.completedAt); });
+  if (STREAK_MODE === "visit") meta.visits.forEach(d => s.add(d));
+  return s;
+}
+
+function calcStreak() {
+  const s = activeDates();
+  const today = todayStr();
+  let cur = s.has(today) ? today : addDays(today, -1);
+  let n = 0;
+  while (s.has(cur)) { n++; cur = addDays(cur, -1); }
+
+  let best = 0, run = 0, prev = null;
+  [...s].sort().forEach(d => {
+    run = (prev && diffDays(d, prev) === 1) ? run + 1 : 1;
+    prev = d;
+    if (run > best) best = run;
+  });
+  return { cur: n, best };
+}
+
+/* ===== toast ===== */
+let toastTimer = null;
+function showToast(msg, isLevel) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (isLevel ? " level" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = "toast"; }, isLevel ? 2600 : 1500);
+}
+
+/* ===== actions ===== */
 function addTask() {
   const textEl = document.getElementById("taskInput");
   const dateEl = document.getElementById("dateInput");
+  const priEl = document.getElementById("priInput");
   const text = textEl.value.trim();
-  const date = dateEl.value || todayStr();
-
-  if (!text) {
-    textEl.focus();
-    return;
-  }
+  if (!text) { textEl.focus(); return; }
 
   tasks.push({
     id: Date.now(),
-    date,
+    date: dateEl.value || todayStr(),
     text,
-    done: false
+    done: false,
+    createdAt: todayStr(),
+    priority: priEl.value,
+    completedAt: null,
+    xpGiven: 0
   });
 
   textEl.value = "";
   textEl.focus();
-
   saveTasks();
   render();
 }
@@ -331,134 +551,281 @@ function deleteTask(id) {
 
 function toggleCheck(id) {
   const t = tasks.find(t => t.id === id);
-  t.done = !t.done;
+  const before = levelInfo(meta.xp).level;
+
+  if (!t.done) {
+    t.done = true;
+    t.completedAt = todayStr();
+    const { cur } = calcStreak();
+    const mult = 1 + Math.min(cur, 10) * 0.05;       // up to +50% from streak
+    t.xpGiven = Math.round(XP_BASE[t.priority] * mult);
+    meta.xp += t.xpGiven;
+    showToast(`+${t.xpGiven} XP`);
+  } else {
+    t.done = false;
+    t.completedAt = null;
+    meta.xp = Math.max(0, meta.xp - t.xpGiven);       // un-checking refunds XP (no farming)
+    t.xpGiven = 0;
+  }
+
+  const after = levelInfo(meta.xp).level;
+  if (after > before) showToast(`Level ${after} reached!`, true);
+
   saveTasks();
+  saveMeta();
   render();
 }
 
-function startEdit(id) {
-  editingId = id;
-  render();
-}
-
-function commitEdit(id, value) {
+function cyclePriority(id) {
   const t = tasks.find(t => t.id === id);
-  const trimmed = value.trim();
+  if (t.done) return;
+  t.priority = PRI_ORDER[(PRI_ORDER.indexOf(t.priority) + 1) % PRI_ORDER.length];
+  saveTasks();
+  render();
+}
+
+function startEdit(id) { editingId = id; render(); }
+function cancelEdit() { editingId = null; render(); }
+
+function commitEdit(id, text, date, priority) {
+  const t = tasks.find(t => t.id === id);
+  const trimmed = text.trim();
   if (trimmed) t.text = trimmed;
+  if (date) t.date = date;
+  if (PRI_ORDER.includes(priority)) t.priority = priority;
   editingId = null;
   saveTasks();
   render();
 }
 
-function cancelEdit() {
-  editingId = null;
+function moveOverdueToToday() {
+  const today = todayStr();
+  tasks.forEach(t => { if (!t.done && t.date < today) t.date = today; });
+  saveTasks();
   render();
 }
 
-function formatDateLabel(dateStr, today) {
-  if (dateStr === today) return "Today";
-  const d = new Date(dateStr + "T00:00:00");
-  const t = new Date(today + "T00:00:00");
-  const diff = Math.round((d - t) / 86400000);
+/* ===== render ===== */
+function dayLabel(date, today) {
+  const diff = diffDays(date, today);
+  if (diff === 0) return "Today";
   if (diff === 1) return "Tomorrow";
   if (diff === -1) return "Yesterday";
-  return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  return parseD(date).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+}
+
+function renderHero() {
+  const info = levelInfo(meta.xp);
+  document.getElementById("lvNum").textContent = info.level;
+  const C = 251.33;
+  document.getElementById("ringBar").style.strokeDashoffset = C * (1 - info.into / info.need);
+  document.getElementById("xpText").innerHTML = `<b>${info.into}</b> / ${info.need} XP to level ${info.level + 1}`;
+
+  const { cur, best } = calcStreak();
+  document.getElementById("chipStreak").innerHTML = `🔥 <b>${cur}</b> day streak`;
+  document.getElementById("chipBest").innerHTML = `Best <b>${best}</b>`;
+
+  const today = todayStr();
+  const todayTasks = tasks.filter(t => t.date === today);
+  const todayDone = todayTasks.filter(t => t.done).length;
+  document.getElementById("chipToday").innerHTML = `Today <b>${todayDone}/${todayTasks.length}</b>`;
+}
+
+function renderHeat() {
+  const grid = document.getElementById("heatGrid");
+  grid.innerHTML = "";
+  const today = todayStr();
+  const counts = {};
+  tasks.forEach(t => { if (t.done && t.completedAt) counts[t.completedAt] = (counts[t.completedAt] || 0) + 1; });
+
+  const dow = (new Date().getDay() + 6) % 7;            // Monday = 0
+  const start = addDays(today, -(dow + (HEAT_WEEKS - 1) * 7));
+  let total = 0, thisWeek = 0;
+
+  for (let i = 0; i < HEAT_WEEKS * 7; i++) {
+    const d = addDays(start, i);
+    const cell = document.createElement("div");
+    const c = counts[d] || 0;
+    if (d > today) {
+      cell.className = "cell future";
+    } else {
+      let lv = 0;
+      if (c >= 6) lv = 4; else if (c >= 4) lv = 3; else if (c >= 2) lv = 2; else if (c >= 1) lv = 1;
+      cell.className = "cell" + (lv ? " l" + lv : "") + (d === today ? " today" : "");
+      cell.title = `${fmtShort(d)}: ${c} done`;
+      total += c;
+      if (i >= (HEAT_WEEKS - 1) * 7) thisWeek += c;
+    }
+    grid.appendChild(cell);
+  }
+  document.getElementById("heatSummary").innerHTML = `<b>${thisWeek}</b> this week, <b>${total}</b> total`;
+}
+
+function renderRow(t, today) {
+  const row = document.createElement("div");
+  row.className = "task-row";
+
+  const check = document.createElement("div");
+  check.className = "checkbox" + (t.done ? " checked" : "");
+  check.innerHTML = t.done ? "✓" : "";
+  check.setAttribute("role", "checkbox");
+  check.setAttribute("aria-checked", String(t.done));
+  check.tabIndex = 0;
+  check.onclick = () => toggleCheck(t.id);
+  check.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleCheck(t.id); } };
+  row.appendChild(check);
+
+  if (editingId === t.id) {
+    const form = document.createElement("div");
+    form.className = "edit-row";
+
+    const txt = document.createElement("input");
+    txt.className = "e-text";
+    txt.value = t.text;
+    txt.maxLength = 140;
+
+    const dt = document.createElement("input");
+    dt.type = "date";
+    dt.value = t.date;
+
+    const sel = document.createElement("select");
+    PRI_ORDER.forEach(p => {
+      const o = document.createElement("option");
+      o.value = p; o.textContent = PRI_LABEL[p];
+      if (p === t.priority) o.selected = true;
+      sel.appendChild(o);
+    });
+
+    const save = document.createElement("button");
+    save.className = "edit-save";
+    save.textContent = "Save";
+    const cancel = document.createElement("button");
+    cancel.className = "edit-cancel";
+    cancel.textContent = "Cancel";
+
+    const doSave = () => commitEdit(t.id, txt.value, dt.value, sel.value);
+    save.onclick = doSave;
+    cancel.onclick = cancelEdit;
+    form.onkeydown = (e) => {
+      if (e.key === "Enter") doSave();
+      if (e.key === "Escape") cancelEdit();
+    };
+
+    form.append(txt, dt, sel, save, cancel);
+    row.appendChild(form);
+    setTimeout(() => { txt.focus(); txt.select(); }, 0);
+    return row;
+  }
+
+  const main = document.createElement("div");
+  main.className = "task-main";
+
+  const text = document.createElement("div");
+  text.className = "task-text" + (t.done ? " done" : "");
+  text.textContent = t.text;
+  text.ondblclick = () => startEdit(t.id);
+  main.appendChild(text);
+
+  const meta2 = document.createElement("div");
+  meta2.className = "task-meta";
+
+  const pill = document.createElement("button");
+  pill.className = "pill " + t.priority;
+  pill.textContent = PRI_LABEL[t.priority];
+  pill.title = t.done ? "Priority" : "Click to change priority";
+  pill.disabled = t.done;
+  pill.onclick = () => cyclePriority(t.id);
+  meta2.appendChild(pill);
+
+  const added = document.createElement("span");
+  added.textContent = "Added " + fmtShort(t.createdAt);
+  meta2.appendChild(added);
+
+  if (t.done && t.completedAt) {
+    const doneEl = document.createElement("span");
+    doneEl.textContent = `Done ${fmtShort(t.completedAt)}, +${t.xpGiven} XP`;
+    meta2.appendChild(doneEl);
+  }
+
+  if (!t.done && t.date < today) {
+    const late = document.createElement("span");
+    late.className = "late-tag";
+    const n = diffDays(today, t.date);
+    late.textContent = `Overdue ${n} day${n > 1 ? "s" : ""}`;
+    meta2.appendChild(late);
+  }
+
+  main.appendChild(meta2);
+  row.appendChild(main);
+
+  const actions = document.createElement("div");
+  actions.className = "task-actions";
+
+  const edit = document.createElement("button");
+  edit.className = "icon-btn";
+  edit.innerHTML = "✎";
+  edit.title = "Edit text, date, priority";
+  edit.onclick = () => startEdit(t.id);
+
+  const del = document.createElement("button");
+  del.className = "icon-btn del";
+  del.innerHTML = "✕";
+  del.title = "Delete";
+  del.onclick = () => deleteTask(t.id);
+
+  actions.append(edit, del);
+  row.appendChild(actions);
+  return row;
 }
 
 function render() {
+  renderHero();
+  renderHeat();
+
+  const today = todayStr();
+  const overdue = tasks.filter(t => !t.done && t.date < today).length;
+  const bar = document.getElementById("overdueBar");
+  bar.classList.toggle("show", overdue > 0);
+  document.getElementById("overdueText").textContent =
+    `${overdue} unfinished task${overdue > 1 ? "s" : ""} from earlier days`;
+
   const result = document.getElementById("result");
   result.innerHTML = "";
 
-  const today = todayStr();
-
   if (tasks.length === 0) {
-    result.innerHTML = `<div class="empty-state"><div class="big">✓</div>Nothing here yet — add your first task above</div>`;
+    result.innerHTML = `<div class="empty-state"><div class="big">✓</div>No tasks yet. Add your first one above.</div>`;
     updateStatus();
     return;
   }
 
-  let grouped = {};
-  tasks.forEach(t => {
-    if (!grouped[t.date]) grouped[t.date] = [];
-    grouped[t.date].push(t);
-  });
+  const grouped = {};
+  tasks.forEach(t => { (grouped[t.date] = grouped[t.date] || []).push(t); });
 
   Object.keys(grouped).sort().forEach(date => {
     const dayTasks = grouped[date].sort((a, b) => {
       if (a.done !== b.done) return a.done ? 1 : -1;
+      const pa = PRI_ORDER.indexOf(a.priority), pb = PRI_ORDER.indexOf(b.priority);
+      if (pa !== pb) return pa - pb;
       return a.id - b.id;
     });
 
     const group = document.createElement("div");
-    group.className = "day-group";
-
     const header = document.createElement("div");
     header.className = "day-header";
 
+    const hasLate = date < today && dayTasks.some(t => !t.done);
     const title = document.createElement("div");
-    title.className = "day-title" + (date === today ? " today" : "");
-    title.innerText = formatDateLabel(date, today);
+    title.className = "day-title" + (date === today ? " today" : "") + (hasLate ? " late" : "");
+    title.textContent = dayLabel(date, today);
 
     const doneCount = dayTasks.filter(t => t.done).length;
     const prog = document.createElement("div");
     prog.className = "day-progress";
-    prog.innerText = `${doneCount}/${dayTasks.length}`;
+    prog.textContent = `${doneCount}/${dayTasks.length}`;
 
-    header.appendChild(title);
-    header.appendChild(prog);
+    header.append(title, prog);
     group.appendChild(header);
-
-    dayTasks.forEach(t => {
-      const row = document.createElement("div");
-      row.className = "task-row";
-
-      const check = document.createElement("div");
-      check.className = "checkbox" + (t.done ? " checked" : "");
-      check.innerHTML = t.done ? "✓" : "";
-      check.onclick = () => toggleCheck(t.id);
-      row.appendChild(check);
-
-      if (editingId === t.id) {
-        const input = document.createElement("input");
-        input.className = "task-edit-input";
-        input.value = t.text;
-        input.onblur = () => commitEdit(t.id, input.value);
-        input.onkeydown = (e) => {
-          if (e.key === "Enter") commitEdit(t.id, input.value);
-          if (e.key === "Escape") cancelEdit();
-        };
-        row.appendChild(input);
-        setTimeout(() => { input.focus(); input.select(); }, 0);
-      } else {
-        const text = document.createElement("span");
-        text.className = "task-text" + (t.done ? " done" : "");
-        text.innerText = t.text;
-        text.ondblclick = () => startEdit(t.id);
-        row.appendChild(text);
-      }
-
-      const actions = document.createElement("div");
-      actions.className = "task-actions";
-
-      const edit = document.createElement("button");
-      edit.className = "icon-btn edit";
-      edit.innerHTML = "✎";
-      edit.title = "Edit";
-      edit.onclick = () => startEdit(t.id);
-
-      const del = document.createElement("button");
-      del.className = "icon-btn del";
-      del.innerHTML = "✕";
-      del.title = "Delete";
-      del.onclick = () => deleteTask(t.id);
-
-      actions.appendChild(edit);
-      actions.appendChild(del);
-      row.appendChild(actions);
-
-      group.appendChild(row);
-    });
-
+    dayTasks.forEach(t => group.appendChild(renderRow(t, today)));
     result.appendChild(group);
   });
 
@@ -470,18 +837,15 @@ function updateStatus() {
   const total = tasks.length;
   const done = tasks.filter(t => t.done).length;
   const pct = total ? Math.round((done / total) * 100) : 0;
-  bar.innerHTML = total
-    ? `<b>${done}/${total}</b> done · ${pct}% complete`
-    : `no tasks yet`;
+  bar.innerHTML = total ? `<b>${done}/${total}</b> done, ${pct}% complete` : "No tasks yet";
 }
 
 document.getElementById("taskInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter") addTask();
 });
-
 document.getElementById("dateInput").value = todayStr();
 
-loadTasks();
+loadAll();
 render();
 </script>
 
